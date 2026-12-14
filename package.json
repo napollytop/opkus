@@ -1,0 +1,38 @@
+{
+  "name": "opkus",
+  "version": "1.0.0",
+  "description": "Repositori ini adalah fondasi arsitektur backend menggunakan **Go (Golang)**, **Gin Web Framework**, dan **MongoDB** dengan **Official MongoDB Go Driver v2** (`go.mongodb.org/mongo-driver/v2`). Struktur ini dirancang dengan *Layered Architecture* yang terinspirasi dari *Clean Architecture*, namun tetap praktis, idiomatik, dan bebas dari abstraksi berlebihan (*overengineering*).",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/napollytop/opkus.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/napollytop/opkus/issues"
+  },
+  "homepage": "https://github.com/napollytop/opkus#readme",
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "better-auth": "^1.7.30",
+    "dotenv": "^18.0.10",
+    "hono": "^5.0.0",
+    "mongodb": "^7.10.0",
+    "mongoose": "^9.13.2"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

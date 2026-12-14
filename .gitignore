@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.bun/
+
+# Documentation
+docs/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+cookies.txt
+
+# Backup / temp files
+*_bak.ts
+*.bak
+
+# Build & output
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# Logs & OS / Editor files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
