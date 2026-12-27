@@ -10,6 +10,7 @@ docs/
 .env.*
 !.env.example
 cookies.txt
+cookie.txt
 
 # Backup / temp files
 *_bak.ts

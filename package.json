@@ -1,14 +1,14 @@
 {
   "name": "opkus",
   "version": "1.0.0",
-  "description": "Repositori ini adalah fondasi arsitektur backend menggunakan **Go (Golang)**, **Gin Web Framework**, dan **MongoDB** dengan **Official MongoDB Go Driver v2** (`go.mongodb.org/mongo-driver/v2`). Struktur ini dirancang dengan *Layered Architecture* yang terinspirasi dari *Clean Architecture*, namun tetap praktis, idiomatik, dan bebas dari abstraksi berlebihan (*overengineering*).",
   "main": "index.js",
   "directories": {
     "doc": "docs",
     "test": "tests"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "bun run src/index.ts",
+    "test": "bun test tests/unit/"
   },
   "repository": {
     "type": "git",

@@ -4,7 +4,7 @@ import { createAuth } from "./auth";
 export async function signInHandler(c: Context) {
   try {
     const auth = await createAuth();
-    const body = await c.req.json<{ email?: string; password?: string }>();
+    const body = await c.req.json<{ email?: string; password?: string }>().catch(() => null);
 
     const email = body?.email?.trim().toLowerCase();
     const password = body?.password;
@@ -38,15 +38,40 @@ export async function signInHandler(c: Context) {
       );
     }
 
-    const setCookie = signInRes.headers.get("set-cookie");
-    if (setCookie) {
-      c.header("Set-Cookie", setCookie);
+    const bearerSessionToken = signInRes.headers.get("set-auth-token") ?? data?.token;
+    if (!bearerSessionToken) {
+      return c.json(
+        {
+          error: "gagal membuat sesi login",
+        },
+        500,
+      );
+    }
+
+    const jwtRes = await auth.api.getToken({
+      headers: new Headers({
+        Authorization: `Bearer ${bearerSessionToken}`,
+      }),
+    });
+
+    if (!jwtRes?.token) {
+      return c.json(
+        {
+          error: "gagal menerbitkan token JWT",
+        },
+        500,
+      );
     }
 
     return c.json(
       {
         message: "login berhasil",
-        data,
+        token: jwtRes.token,
+        data: {
+          ...data,
+          token: jwtRes.token,
+          sessionToken: data?.token,
+        },
       },
       200,
     );

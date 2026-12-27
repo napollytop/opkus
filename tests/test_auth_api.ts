@@ -1,7 +1,7 @@
 import { createAuth } from "./better_auth_test";
 
 async function run() {
-  const auth = createAuth();
+  const auth = await createAuth();
   // signup testing
   const testEmail = `test-${Date.now()}@example.com`;
   const testPassword = "owner123";
